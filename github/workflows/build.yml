@@ -14,6 +14,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Unzip project
+        run: |
+          if [ ! -f settings.gradle.kts ]; then
+            unzip -q MusicPlayer-Android.zip -d _tmp
+            rm -rf _tmp/music-player/.github
+            cp -r _tmp/music-player/. .
+            rm -rf _tmp
+          fi
+          ls -la
+
+      - name: Save sources to repo
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Extract project" || echo "nothing to commit"
+          git push || echo "push skipped"
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -24,10 +42,9 @@ jobs:
           gradle-version: "8.7"
 
       - name: Build debug APK
-        run: gradle assembleDebug --no-daemon
-
-      - name: Rename APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk MusicPlayer.apk
+        run: |
+          gradle assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk MusicPlayer.apk
 
       - uses: actions/upload-artifact@v4
         with:
