@@ -16,13 +16,10 @@ jobs:
 
       - name: Unzip project
         run: |
-          if [ ! -f settings.gradle.kts ]; then
-            unzip -q MusicPlayer-Android.zip -d _tmp
-            rm -rf _tmp/music-player/.github
-            cp -r _tmp/music-player/. .
-            rm -rf _tmp
-          fi
-          ls -la
+          unzip -q -o MusicPlayer-Android.zip -d _tmp
+          rm -rf _tmp/music-player/.github
+          cp -r _tmp/music-player/. .
+          rm -rf _tmp
 
       - name: Save sources to repo
         run: |
