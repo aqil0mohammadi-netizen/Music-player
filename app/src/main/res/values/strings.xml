@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">مشغل الموسيقى</string>
+    <string name="channel_name">تشغيل الموسيقى</string>
+    <string name="prev">السابق</string>
+    <string name="play_pause">تشغيل / إيقاف مؤقت</string>
+    <string name="next">التالي</string>
+    <string name="stop">إيقاف</string>
+    <string name="unknown_artist">فنان غير معروف</string>
+    <string name="songs_count">%d أغنية</string>
+    <string name="no_songs">لا توجد أغانٍ على الجهاز</string>
+    <string name="need_permission">اسمح للتطبيق بالوصول إلى الموسيقى من إعدادات الجهاز</string>
+    <string name="nothing_playing">لا شيء قيد التشغيل</string>
+</resources>
