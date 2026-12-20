@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#000000</color>
+    <color name="panel">#1C1C1E</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#9CA3AF</color>
+    <color name="accent">#A78BFA</color>
+    <color name="mini_bg">#2A2438</color>
+    <color name="art_bg">#3A3A42</color>
+    <color name="divider">#2C2C2E</color>
+    <color name="circle_btn">#2C2C30</color>
+    <color name="player_top">#241B38</color>
+    <color name="player_bottom">#0B0B10</color>
+    <color name="icon_bg">#7C3AED</color>
+</resources>

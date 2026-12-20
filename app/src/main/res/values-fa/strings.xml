@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_name">پخش موسیقی</string>
+    <string name="prev">قبلی</string>
+    <string name="play_pause">پخش / توقف</string>
+    <string name="next">بعدی</string>
+    <string name="stop">توقف</string>
+    <string name="unknown_artist">هنرمند نامشخص</string>
+    <string name="songs_count">%d آهنگ</string>
+    <string name="no_songs">آهنگی در دستگاه یافت نشد</string>
+    <string name="need_permission">از تنظیمات دستگاه اجازه دسترسی به موسیقی را بدهید</string>
+    <string name="nothing_playing">چیزی پخش نمی‌شود</string>
+    <string name="sort_name">نام</string>
+    <string name="settings">تنظیمات</string>
+    <string name="language">زبان</string>
+    <string name="night_mode">حالت شب</string>
+    <string name="night_mode_desc">تغییر بین تم تیره و روشن</string>
+    <string name="speed">سرعت پخش</string>
+    <string name="sleep_timer">تایمر خواب</string>
+    <string name="sleep_off">خاموش</string>
+    <string name="sleep_minutes">%d دقیقه</string>
+    <string name="sleep_remaining">پخش پس از %d دقیقه متوقف می‌شود</string>
+    <string name="cancel">لغو</string>
+    <string name="play">پخش</string>
+</resources>

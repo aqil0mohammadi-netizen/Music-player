@@ -2,9 +2,8 @@ package com.example.musicplayer
 
 import android.Manifest
 import android.content.ContentUris
+import android.content.Intent
 import android.content.pm.PackageManager
-import android.content.res.ColorStateList
-import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -16,30 +15,27 @@ import android.view.ViewGroup
 import android.widget.BaseAdapter
 import android.widget.ImageButton
 import android.widget.ListView
-import android.widget.SeekBar
+import android.widget.PopupMenu
+import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
-import java.util.Locale
+import kotlin.random.Random
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var listView: ListView
     private lateinit var emptyView: TextView
     private lateinit var countView: TextView
-    private lateinit var nowTitle: TextView
-    private lateinit var nowArtist: TextView
-    private lateinit var seek: SeekBar
-    private lateinit var timeCur: TextView
-    private lateinit var timeTotal: TextView
-    private lateinit var btnPlay: ImageButton
-    private lateinit var btnShuffle: ImageButton
-    private lateinit var btnRepeat: ImageButton
+    private lateinit var miniBar: View
+    private lateinit var miniTitle: TextView
+    private lateinit var miniArtist: TextView
+    private lateinit var miniPlay: ImageButton
+    private lateinit var miniProgress: ProgressBar
 
     private val adapter = TrackAdapter()
     private val handler = Handler(Looper.getMainLooper())
-    private var seeking = false
 
     private val ticker = object : Runnable {
         override fun run() {
@@ -62,14 +58,11 @@ class MainActivity : AppCompatActivity() {
         listView = findViewById(R.id.list)
         emptyView = findViewById(R.id.empty)
         countView = findViewById(R.id.count)
-        nowTitle = findViewById(R.id.nowTitle)
-        nowArtist = findViewById(R.id.nowArtist)
-        seek = findViewById(R.id.seek)
-        timeCur = findViewById(R.id.timeCur)
-        timeTotal = findViewById(R.id.timeTotal)
-        btnPlay = findViewById(R.id.btnPlay)
-        btnShuffle = findViewById(R.id.btnShuffle)
-        btnRepeat = findViewById(R.id.btnRepeat)
+        miniBar = findViewById(R.id.miniBar)
+        miniTitle = findViewById(R.id.miniTitle)
+        miniArtist = findViewById(R.id.miniArtist)
+        miniPlay = findViewById(R.id.miniPlay)
+        miniProgress = findViewById(R.id.miniProgress)
 
         listView.adapter = adapter
         listView.emptyView = emptyView
@@ -77,32 +70,30 @@ class MainActivity : AppCompatActivity() {
             PlayerManager.play(this, position)
         }
 
-        btnPlay.setOnClickListener { PlayerManager.toggle(this) }
-        findViewById<ImageButton>(R.id.btnNext).setOnClickListener { PlayerManager.next(this) }
-        findViewById<ImageButton>(R.id.btnPrev).setOnClickListener { PlayerManager.prev(this) }
-        btnShuffle.setOnClickListener {
-            PlayerManager.shuffle = !PlayerManager.shuffle
-            refresh()
+        findViewById<ImageButton>(R.id.btnSettings).setOnClickListener {
+            startActivity(Intent(this, SettingsActivity::class.java))
         }
-        btnRepeat.setOnClickListener {
-            PlayerManager.repeat = !PlayerManager.repeat
-            refresh()
+        findViewById<ImageButton>(R.id.btnPlayAll).setOnClickListener {
+            if (PlayerManager.tracks.isNotEmpty()) {
+                PlayerManager.shuffle = false
+                PlayerManager.play(this, 0)
+            }
+        }
+        findViewById<ImageButton>(R.id.btnShuffleAll).setOnClickListener {
+            val n = PlayerManager.tracks.size
+            if (n > 0) {
+                PlayerManager.shuffle = true
+                PlayerManager.play(this, Random.nextInt(n))
+            }
         }
 
-        seek.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-            override fun onProgressChanged(s: SeekBar?, progress: Int, fromUser: Boolean) {
-                if (fromUser) timeCur.text = fmt(progress)
-            }
-
-            override fun onStartTrackingTouch(s: SeekBar?) {
-                seeking = true
-            }
-
-            override fun onStopTrackingTouch(s: SeekBar?) {
-                PlayerManager.seekTo(seek.progress)
-                seeking = false
-            }
-        })
+        miniBar.setOnClickListener {
+            startActivity(Intent(this, PlayerActivity::class.java))
+            overridePendingTransition(R.anim.slide_up, R.anim.stay)
+        }
+        miniPlay.setOnClickListener { PlayerManager.toggle(this) }
+        findViewById<ImageButton>(R.id.miniNext).setOnClickListener { PlayerManager.next(this) }
+        findViewById<ImageButton>(R.id.miniPrev).setOnClickListener { PlayerManager.prev(this) }
 
         if (hasAudioPermission()) {
             loadTracks()
@@ -187,28 +178,17 @@ class MainActivity : AppCompatActivity() {
             if (hasAudioPermission()) R.string.no_songs else R.string.need_permission
         )
         val cur = PlayerManager.current
-        nowTitle.text = cur?.title ?: getString(R.string.nothing_playing)
-        nowArtist.text = cur?.artist ?: ""
-        btnPlay.setImageResource(if (PlayerManager.isPlaying) R.drawable.ic_pause else R.drawable.ic_play)
-        val on = ColorStateList.valueOf(Color.parseColor("#A78BFA"))
-        val off = ColorStateList.valueOf(Color.parseColor("#9CA3AF"))
-        btnShuffle.imageTintList = if (PlayerManager.shuffle) on else off
-        btnRepeat.imageTintList = if (PlayerManager.repeat) on else off
+        miniBar.visibility = if (cur == null) View.GONE else View.VISIBLE
+        miniTitle.text = cur?.title ?: ""
+        miniArtist.text = cur?.artist ?: ""
+        miniPlay.setImageResource(if (PlayerManager.isPlaying) R.drawable.ic_pause else R.drawable.ic_play)
         updateProgress()
     }
 
     private fun updateProgress() {
-        if (seeking) return
         val dur = PlayerManager.duration
-        seek.max = if (dur > 0) dur else 1
-        seek.progress = PlayerManager.position
-        timeCur.text = fmt(PlayerManager.position)
-        timeTotal.text = fmt(dur)
-    }
-
-    private fun fmt(ms: Int): String {
-        val s = ms / 1000
-        return String.format(Locale.US, "%d:%02d", s / 60, s % 60)
+        miniProgress.max = if (dur > 0) dur else 1
+        miniProgress.progress = PlayerManager.position
     }
 
     inner class TrackAdapter : BaseAdapter() {
@@ -224,7 +204,21 @@ class MainActivity : AppCompatActivity() {
             title.text = t.title
             v.findViewById<TextView>(R.id.itemArtist).text = t.artist
             val active = position == PlayerManager.index
-            title.setTextColor(Color.parseColor(if (active) "#A78BFA" else "#FFFFFF"))
+            title.setTextColor(
+                ContextCompat.getColor(
+                    this@MainActivity,
+                    if (active) R.color.accent else R.color.text_primary
+                )
+            )
+            v.findViewById<ImageButton>(R.id.itemMore).setOnClickListener { anchor ->
+                val popup = PopupMenu(this@MainActivity, anchor)
+                popup.menu.add(getString(R.string.play))
+                popup.setOnMenuItemClickListener {
+                    PlayerManager.play(this@MainActivity, position)
+                    true
+                }
+                popup.show()
+            }
             return v
         }
     }

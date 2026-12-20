@@ -1,8 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="bg">#121212</color>
-    <color name="surface">#1E1E26</color>
-    <color name="accent">#A78BFA</color>
-    <color name="text_secondary">#9CA3AF</color>
+    <color name="bg">#F2F2F7</color>
+    <color name="panel">#FFFFFF</color>
+    <color name="text_primary">#111114</color>
+    <color name="text_secondary">#6B7280</color>
+    <color name="accent">#7C3AED</color>
+    <color name="mini_bg">#E9E3F7</color>
+    <color name="art_bg">#E5E5EA</color>
+    <color name="divider">#E5E5EA</color>
+    <color name="circle_btn">#ECECF1</color>
+    <color name="player_top">#E9E0FB</color>
+    <color name="player_bottom">#F6F5FA</color>
+    <color name="launcher_bg">#0B0012</color>
     <color name="icon_bg">#7C3AED</color>
 </resources>

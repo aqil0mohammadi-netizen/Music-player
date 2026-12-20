@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">مشغل الموسيقى</string>
+    <string name="app_name" translatable="false">AL music</string>
     <string name="channel_name">تشغيل الموسيقى</string>
     <string name="prev">السابق</string>
     <string name="play_pause">تشغيل / إيقاف مؤقت</string>
@@ -11,4 +11,16 @@
     <string name="no_songs">لا توجد أغانٍ على الجهاز</string>
     <string name="need_permission">اسمح للتطبيق بالوصول إلى الموسيقى من إعدادات الجهاز</string>
     <string name="nothing_playing">لا شيء قيد التشغيل</string>
+    <string name="sort_name">الاسم</string>
+    <string name="settings">الإعدادات</string>
+    <string name="language">اللغة</string>
+    <string name="night_mode">الوضع الليلي</string>
+    <string name="night_mode_desc">التبديل بين المظهر الداكن والفاتح</string>
+    <string name="speed">سرعة التشغيل</string>
+    <string name="sleep_timer">وقت النوم</string>
+    <string name="sleep_off">متوقف</string>
+    <string name="sleep_minutes">%d دقيقة</string>
+    <string name="sleep_remaining">يتوقف التشغيل بعد %d دقيقة</string>
+    <string name="cancel">إلغاء</string>
+    <string name="play">تشغيل</string>
 </resources>
