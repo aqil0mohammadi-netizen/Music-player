@@ -21,6 +21,14 @@ jobs:
           cp -r _tmp/music-player/. .
           rm -rf _tmp
 
+      - name: Fix gradle files
+        run: |
+          echo "// root" > build.gradle.kts
+          sed -i 's|id("com.android.application")$|id("com.android.application") version "8.5.2"|; s|id("org.jetbrains.kotlin.android")$|id("org.jetbrains.kotlin.android") version "1.9.24"|' app/build.gradle.kts
+          ls -la
+          head -5 app/build.gradle.kts
+          ls app/src/main/res/layout
+
       - name: Save sources to repo
         run: |
           git config user.name "github-actions"
